@@ -1,0 +1,94 @@
+
+1) Identifiera de metoder dar variablerna ¨ eventQueue och allTheFish
+anvands. Vilken funktion har de?
+
+> Svar:
+eventQueue: hålla ordning på alla framtida händelser sorterade i tidsordning
+lägst eventTime först så att simuleringen kan stega framåt och exekvera händelserna i kronologisk ordning.
+metoder:
+Simulation::~Simulation()
+void Simulation::run(),
+void Simulation::scheduleEvent()
+
+allTheFish:
+är en dynamisk lista vektor som lagrar pekare Fish* till alla fiskar som för närvarande
+lever och ännu inte har fångats i simuleringen.
+
+Simulation::addFish()
+Simulation::harvestTonnageNow()
+Simulation::~Simulation()
+
+
+
+2) Experimentera med olika värden för parametrarna "LANDING" och
+  "MIN_CATCHABLE_AGE". Fiskbeståndet kollapsar när antalet fisk blir
+  0.  Identifiera \textbf{ett} par "(LANDING, MIN_CATCHABLE_AGE)" där
+  fiskbeståndet inte kollapsar, där "LANDING" är maximal (dvs.,
+  fiskbeståndet kollapsar om man ökar "LANDING" med 10.000) eller där
+  "MIN_CATCHABLE_AGE" är minimal (dvs., fiskbeståndet kollapsar om man
+  sänker den med 50 dagar). På grund av randomisering kan du behöva
+  köra simuleringen ett par gånger (2-3 gånger).  Påverkas
+  hållbarheten av fiskbeståndet av "LANDING" eller av
+  "MIN_CATCHABLE_AGE"? Ge en hypotes som är konsistent med dina
+  experiment som förklarar relationen mellan produktionen ("LANDING")
+  och storleken på näten ("MIN_CATCHABLE_AGE").
+
+> Svar:
+1. LANDING = 70000, MIN_CATCHABLE_AGE = 300
+Vid 300 dagar överlever fiskbeståndet konsekvent fram till dag 8000
+medan en sänkning med 50 dagar till 250 leder till att beståndet 
+kollapsar till 0 i flera körningar.
+
+
+2. "LANDING" är maximal
+LANDING = 80000, MIN_CATCHABLE_AGE = 550
+Fiskbeståndet överlever stabilt fram till dag 8000 men så fort man ökar LANDING 
+med 10 000 till 90 000 kollapsar beståndet i majoriteten av körningarna.
+
+3. Hållbarheten påverkas av båda parametrarna, eftersom fel värde på antingen kvoten LANDING
+ eller nätets maskstorlek MIN_CATCHABLE_AGE får beståndet att dö ut.
+
+Sambandet mellan dem är enkelt: om nätet har mindre maskor (lägre MIN_CATCHABLE_AGE)
+måste fångstkvoten (LANDING) sänkas för att fiskarna ska överleva. 
+Har nätet istället större maskor (högre MIN_CATCHABLE_AGE) 
+går det att fiska upp mer utan att beståndet kollapsar.
+
+
+Min hypotes är att ett för lågt värde på MIN_CATCHABLE_AGE gör att unga fiskar fångas 
+redan innan de hinner bli vuxna (vid ca 500 dagar) och lägga ägg. 
+Dessutom fastnar fiskar som är yngre än 600 dagar (MIN_KEPT_AGE) i näten 
+och dör utan att räknas in i kvoten LANDING. Det gör att många fler fiskar måste
+tas upp för att fylla samma kvot 
+vilket till slut lämnar för få vuxna fiskar kvar för att kunna 
+lägga nya ägg (MIN_SPAWN_CONC) så att hela beståndet dör ut.
+
+3) Identifiera var Fish och Event objekten allokeras dynamiskt (med
+  "new") och när motsvarande minnet befrias.  Minska
+  "SIMULATION_HORIZON" till 1200 dagar, "LANDING" till 12000 och
+  "STARVE_THRESHOLD" till 2000.  Använd Valgrind för att kolla upp om
+  det finns minnesläckor.
+  
+  a. Upptäcker Valgrind några minnesläckor?
+
+  > Svar:
+
+
+
+  b. Kan du skapa minnesläckor igenom att kommentera en rad i koden? I
+  så fall vilken rad i vilken fil? Argumentera annars.
+
+  > Svar:
+
+
+4) Jämför effektivitet: Jämför skillnad i hur långt tid det
+  tar att köra simuleringen med en "MyVector" där
+  "push_back" har O(1) amorterade tids komplexitet,
+  och en där "push_back" har O(N) amorterade tids
+  komplexitet.  Se till att använda "MyVector" både i
+  "MyPriorityQueue.h" och i "Simulation::harvestTonnageNow".
+  (Se också till att göra en "clean all" och en "rebuild all"
+  under "Build" i Qt Creator för att säkerställa att ändringar
+  i header filer tas hänsyn till.) 
+
+> Svar: 
+
