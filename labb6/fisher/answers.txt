@@ -72,12 +72,18 @@ lägga nya ägg (MIN_SPAWN_CONC) så att hela beståndet dör ut.
 
   > Svar:
 
+Nej, Valgrind upptäcker inga minnesläckor (0 issues were found)
+ Alla Fish- och Event-objekt som skapas dynamiskt med new frigörs korrekt med delete innan programmet avslutas.
+
 
 
   b. Kan du skapa minnesläckor igenom att kommentera en rad i koden? I
   så fall vilken rad i vilken fil? Argumentera annars.
 
   > Svar:
+a, genom att kommentera ut raden "delete nextEvent;" (rad 26) i funktionen Simulation::run() i filen Simulation.cpp. 
+Då frigörs inte längre de dynamiskt allokerade Event-objekten efter att de har körts,
+vilket gör att Valgrind rapporterar minnesläckor (definitely lost) för alla skapade händelser.
 
 
 4) Jämför effektivitet: Jämför skillnad i hur långt tid det
