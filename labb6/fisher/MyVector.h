@@ -10,31 +10,43 @@ class MyVector
 {
 
 public:
+    // Creates an empty vector.
     MyVector();
 
+    // Frees the allocated memory.
     ~MyVector();
 
+    // Creates a copy of another vector.
     MyVector(const MyVector& other);
 
+    // Assigns another vector to this vector.
     MyVector& operator =(const MyVector& other);
 
-
+    // Adds an element to the end of the vector.
     void push_back(const T&);
 
+    // Removes the last element.
     void pop_back();
 
+    // Returns the element at the given index.
     T& operator[](unsigned i);
 
+    // Returns a constant element at the given index.
     const T& operator[](unsigned i)const;
 
+    // Checks if the vector is empty.
     bool empty()const;
 
+    // Returns a pointer to the first element.
     T* begin();
 
+    // Returns a pointer after the last element.
     T* end();
 
+    // Removes all elements from the vector.
     void clear();
 
+    // Returns the number of elements.
     unsigned size()const;
 
 
@@ -45,9 +57,11 @@ private:
     unsigned capacity;
     unsigned numberOfElements;
 
-    //Helper Functions
 
+    // Copies the data from another vector.
     void copy_data(const MyVector& other);
+
+    // Checks if the index is within the vectors bounds.
     void checkBounds(unsigned i) const;
 };
 
@@ -88,7 +102,7 @@ template<typename T>
 void MyVector<T>::push_back(const T& e){
 
     if (numberOfElements == capacity){
-        unsigned new_capacity = capacity + 1;
+        unsigned new_capacity = capacity * 2;
         T* new_storge = new T[new_capacity];
 
         for (unsigned i = 0; i < numberOfElements; i++){

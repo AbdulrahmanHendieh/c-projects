@@ -13,19 +13,26 @@ class MyPriorityQueue
     C strictly_larger_operator;
 
 public:
+    // Creates an empty priority queue.
     MyPriorityQueue();
 
+    // Destroys the priority queue.
     ~MyPriorityQueue();
 
+    // Adds an element while maintaining heap order.
     void push(const T& t);
 
+    // Returns the element with the highest priority.
     T top()const;
 
+    // Removes the element with the highest priority.
     void pop();
 
+    // Checks if the priority queue is empty.
     bool empty()const;
 
-  unsigned size() const;
+    // Returns the number of elements in the priority queue.
+    unsigned size() const;
 
 private:
 

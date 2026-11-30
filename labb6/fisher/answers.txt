@@ -97,4 +97,11 @@ vilket gör att Valgrind rapporterar minnesläckor (definitely lost) för alla s
   i header filer tas hänsyn till.) 
 
 > Svar: 
+O(1) amorterade tids komplexitet: 6 sekunder
+O(N) amorterade tids komplexitet: 2302 sekunder
 
+Vid fördubbling av kapaciteten sker omallokeringar exponentiellt mer sällan
+vilket ger O(N) kopieringar totalt och O(1) amorterad tid per push_back
+När kapaciteten istället ökas med 1 tvingas push_back
+att allokera nytt minne och kopiera alla befintliga element
+vid varje insättning, vilket ger O(N^2) kopieringar totalt
