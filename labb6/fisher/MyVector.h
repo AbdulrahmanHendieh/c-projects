@@ -88,7 +88,7 @@ template<typename T>
 void MyVector<T>::push_back(const T& e){
 
     if (numberOfElements == capacity){
-        unsigned new_capacity = capacity * 2;
+        unsigned new_capacity = capacity + 1;
         T* new_storge = new T[new_capacity];
 
         for (unsigned i = 0; i < numberOfElements; i++){
