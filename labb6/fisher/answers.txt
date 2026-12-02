@@ -1,18 +1,18 @@
 
-1) Identifiera de metoder dar variablerna ¨ eventQueue och allTheFish
-anvands. Vilken funktion har de?
+1) Identify the methods where the variables eventQueue and allTheFish are used.
+What function do they serve?
 
-> Svar:
-eventQueue: hålla ordning på alla framtida händelser sorterade i tidsordning
-lägst eventTime först så att simuleringen kan stega framåt och exekvera händelserna i kronologisk ordning.
-metoder:
+anser:
+keeps track of all future events sorted in time order with the lowest eventTime
+first so that the simulation can step forward and execute the events in chronological order.
+methods:
 Simulation::~Simulation()
 void Simulation::run(),
 void Simulation::scheduleEvent()
 
 allTheFish:
-är en dynamisk lista vektor som lagrar pekare Fish* till alla fiskar som för närvarande
-lever och ännu inte har fångats i simuleringen.
+is a dynamic list/vector that stores pointers Fish* to all fish that are currently alive
+and have not yet been caught in the simulation.
 
 Simulation::addFish()
 Simulation::harvestTonnageNow()
@@ -20,88 +20,76 @@ Simulation::~Simulation()
 
 
 
-2) Experimentera med olika värden för parametrarna "LANDING" och
-  "MIN_CATCHABLE_AGE". Fiskbeståndet kollapsar när antalet fisk blir
-  0.  Identifiera \textbf{ett} par "(LANDING, MIN_CATCHABLE_AGE)" där
-  fiskbeståndet inte kollapsar, där "LANDING" är maximal (dvs.,
-  fiskbeståndet kollapsar om man ökar "LANDING" med 10.000) eller där
-  "MIN_CATCHABLE_AGE" är minimal (dvs., fiskbeståndet kollapsar om man
-  sänker den med 50 dagar). På grund av randomisering kan du behöva
-  köra simuleringen ett par gånger (2-3 gånger).  Påverkas
-  hållbarheten av fiskbeståndet av "LANDING" eller av
-  "MIN_CATCHABLE_AGE"? Ge en hypotes som är konsistent med dina
-  experiment som förklarar relationen mellan produktionen ("LANDING")
-  och storleken på näten ("MIN_CATCHABLE_AGE").
+Experiment with different values for the parameters "LANDING" and "MIN_CATCHABLE_AGE".
+The fish stock collapses when the number of fish reaches 0. Identify one pair
+"(LANDING, MIN_CATCHABLE_AGE)" where the fish stock does not collapse, where
+"LANDING" is maximal (i.e., the fish stock collapses if you increase
+"LANDING" by 10,000) or where "MIN_CATCHABLE_AGE" is minimal
+(i.e., the fish stock collapses if you lower it by 50 days).
+Due to randomization, you may need to run the simulation a couple of times
+(2-3 times). Is the sustainability of the fish stock affected by "LANDING"
+or by "MIN_CATCHABLE_AGE"? Give a hypothesis consistent with your experiments that explains
+the relationship between production ("LANDING") and net mesh size ("MIN_CATCHABLE_AGE").
 
-> Svar:
-1. LANDING = 70000, MIN_CATCHABLE_AGE = 300
-Vid 300 dagar överlever fiskbeståndet konsekvent fram till dag 8000
-medan en sänkning med 50 dagar till 250 leder till att beståndet 
-kollapsar till 0 i flera körningar.
+Answer:
 
-
-2. "LANDING" är maximal
+LANDING = 70000, MIN_CATCHABLE_AGE = 300
+At 300 days, the fish stock consistently survives up to day 8000,
+whereas lowering it by 50 days to 250 causes the stock to collapse to 0 in several runs.
+"LANDING" is maximal
 LANDING = 80000, MIN_CATCHABLE_AGE = 550
-Fiskbeståndet överlever stabilt fram till dag 8000 men så fort man ökar LANDING 
-med 10 000 till 90 000 kollapsar beståndet i majoriteten av körningarna.
+The fish stock survives stably up to day 8000, but as soon as you increase
+LANDING by 10,000 to 90,000, the stock collapses in the majority of runs.
+Sustainability is affected by both parameters, because an incorrect value
+for either the quota LANDING or the net mesh size MIN_CATCHABLE_AGE causes the stock to die out.
+The relationship between them is simple: if the net has smaller mesh
+(lower MIN_CATCHABLE_AGE), the catch quota (LANDING) must be lowered for
+the fish to survive. If the net instead has larger mesh (higher MIN_CATCHABLE_AGE),
+more can be fished without the stock collapsing.
 
-3. Hållbarheten påverkas av båda parametrarna, eftersom fel värde på antingen kvoten LANDING
- eller nätets maskstorlek MIN_CATCHABLE_AGE får beståndet att dö ut.
-
-Sambandet mellan dem är enkelt: om nätet har mindre maskor (lägre MIN_CATCHABLE_AGE)
-måste fångstkvoten (LANDING) sänkas för att fiskarna ska överleva. 
-Har nätet istället större maskor (högre MIN_CATCHABLE_AGE) 
-går det att fiska upp mer utan att beståndet kollapsar.
-
-
-Min hypotes är att ett för lågt värde på MIN_CATCHABLE_AGE gör att unga fiskar fångas 
-redan innan de hinner bli vuxna (vid ca 500 dagar) och lägga ägg. 
-Dessutom fastnar fiskar som är yngre än 600 dagar (MIN_KEPT_AGE) i näten 
-och dör utan att räknas in i kvoten LANDING. Det gör att många fler fiskar måste
-tas upp för att fylla samma kvot 
-vilket till slut lämnar för få vuxna fiskar kvar för att kunna 
-lägga nya ägg (MIN_SPAWN_CONC) så att hela beståndet dör ut.
-
-3) Identifiera var Fish och Event objekten allokeras dynamiskt (med
-  "new") och när motsvarande minnet befrias.  Minska
-  "SIMULATION_HORIZON" till 1200 dagar, "LANDING" till 12000 och
-  "STARVE_THRESHOLD" till 2000.  Använd Valgrind för att kolla upp om
-  det finns minnesläckor.
-  
-  a. Upptäcker Valgrind några minnesläckor?
-
-  > Svar:
-
-Nej, Valgrind upptäcker inga minnesläckor (0 issues were found)
- Alla Fish- och Event-objekt som skapas dynamiskt med new frigörs korrekt med delete innan programmet avslutas.
+My hypothesis is that a value of MIN_CATCHABLE_AGE that is too low
+causes young fish to be caught before they have time to reach adulthood
+(at around 500 days) and lay eggs. In addition, fish younger than 600 days
+(MIN_KEPT_AGE) get caught in the nets and die without counting toward the
+LANDING quota. That means many more fish must be taken up to fill the same
+quota, which eventually leaves too few adult fish left to lay new eggs
+(MIN_SPAWN_CONC) so that the entire stock dies out.
 
 
+Identify where Fish and Event objects are dynamically allocated
+(with "new") and when the corresponding memory is freed. Lower "SIMULATION_HORIZON" to
+1200 days, "LANDING" to 12000, and "STARVE_THRESHOLD" to 2000. Use Valgrind to check whether
+there are any memory leaks.
 
-  b. Kan du skapa minnesläckor igenom att kommentera en rad i koden? I
-  så fall vilken rad i vilken fil? Argumentera annars.
+a. Does Valgrind detect any memory leaks?
+Answer:
 
-  > Svar:
-a, genom att kommentera ut raden "delete nextEvent;" (rad 26) i funktionen Simulation::run() i filen Simulation.cpp. 
-Då frigörs inte längre de dynamiskt allokerade Event-objekten efter att de har körts,
-vilket gör att Valgrind rapporterar minnesläckor (definitely lost) för alla skapade händelser.
+No, Valgrind does not detect any memory leaks (0 issues were found).
+All Fish and Event objects created dynamically with new are
+properly freed with delete before the program exits.
 
+b. Can you create memory leaks by commenting out a line in the code?
+If so, which line in which file? Otherwise, argue why not.
+Answer:
+Yes, by commenting out the line delete nextEvent; (line 26) in the function Simulation::run()
+in the file Simulation.cpp. Then the dynamically allocated Event objects are
+no longer freed after they have been run, which causes Valgrind to
+report memory leaks (definitely lost) for all created events.
 
-4) Jämför effektivitet: Jämför skillnad i hur långt tid det
-  tar att köra simuleringen med en "MyVector" där
-  "push_back" har O(1) amorterade tids komplexitet,
-  och en där "push_back" har O(N) amorterade tids
-  komplexitet.  Se till att använda "MyVector" både i
-  "MyPriorityQueue.h" och i "Simulation::harvestTonnageNow".
-  (Se också till att göra en "clean all" och en "rebuild all"
-  under "Build" i Qt Creator för att säkerställa att ändringar
-  i header filer tas hänsyn till.) 
+Compare efficiency: Compare the difference in how long it
+takes to run the simulation with a "MyVector" where "push_back" has O(1)
+O(1) amortized time complexity, and one where "push_back" hasO(N)
+O(N) amortized time complexity. Make sure to use "MyVector" both in "MyPriorityQueue.h"
+and in "Simulation::harvestTonnageNow".
+(Also make sure to do a "clean all" and a "rebuild all" under "Build"
+in Qt Creator to ensure that changes in header files are taken into account.)
+Answer:O(1)
 
-> Svar: 
-O(1) amorterade tids komplexitet: 6 sekunder
-O(N) amorterade tids komplexitet: 2302 sekunder
+O(1) amortized time complexity: 6 secondsO('N)
+O(N) amortized time complexity: 2302 seconds
 
-Vid fördubbling av kapaciteten sker omallokeringar exponentiellt mer sällan
-vilket ger O(N) kopieringar totalt och O(1) amorterad tid per push_back
-När kapaciteten istället ökas med 1 tvingas push_back
-att allokera nytt minne och kopiera alla befintliga element
-vid varje insättning, vilket ger O(N^2) kopieringar totalt
+When doubling the capacity, reallocations occur exponentially less often, which givesO(N)
+O(N) copies in total andO(1)
+O(1) amortized time per push_back. When the capacity is instead increased by 1,
+push_back is forced to allocate new memory
+and copy all existing elements on every insertion, which gives O(N2) copies in total.
