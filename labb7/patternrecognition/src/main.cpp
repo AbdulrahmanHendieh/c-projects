@@ -4,6 +4,9 @@
  * in a file using Qt.
  */
 
+// name: Abdulrahman Hendieh
+// liuID: abdhe895
+
 #include <QApplication>
 #include <QGraphicsView>
 #include <QGraphicsScene>
@@ -104,7 +107,9 @@ void brute(const vector<Point>& points, QApplication& a, QGraphicsScene* scene){
     }
 }
 
-
+// Finds and draws line segments through at least 4 collinear points in given points vektor,
+// grouping points with equal slope from each anchor point and rendering each
+// segment once when the anchor is the smallest point in the sorted group.
 void fast(const vector<Point>& points, QApplication& a, QGraphicsScene* scene){
 
     double slope;
