@@ -39,7 +39,7 @@ int main(int argc, char *argv[]) {
     QApplication a(argc, argv);
 
     // open file
-    string filename = "/Users/abdulrahmanhendieh/Kurser/tddd86/projects/labb7/patternrecognition/res/input3200.txt";
+    string filename = "input300.txt";
     ifstream input;
     input.open(filename);
 
