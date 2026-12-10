@@ -1157,7 +1157,8 @@ trailblazer.o: /Users/abdulrahmanhendieh/Kurser/tddd86/projects/labb8/trailblaze
 		/Users/abdulrahmanhendieh/Kurser/tddd86/projects/labb8/trailblazer/lib/StanfordCPPLib/gwindow.h \
 		/Users/abdulrahmanhendieh/Kurser/tddd86/projects/labb8/trailblazer/lib/StanfordCPPLib/gtypes.h \
 		/Users/abdulrahmanhendieh/Kurser/tddd86/projects/labb8/trailblazer/lib/StanfordCPPLib/console.h \
-		/Users/abdulrahmanhendieh/Kurser/tddd86/projects/labb8/trailblazer/lib/StanfordCPPLib/private/main.h
+		/Users/abdulrahmanhendieh/Kurser/tddd86/projects/labb8/trailblazer/lib/StanfordCPPLib/private/main.h \
+		/Users/abdulrahmanhendieh/Kurser/tddd86/projects/labb8/trailblazer/lib/StanfordCPPLib/pqueue.h
 	$(CXX) -c $(CXXFLAGS) $(INCPATH) -o trailblazer.o /Users/abdulrahmanhendieh/Kurser/tddd86/projects/labb8/trailblazer/src/trailblazer.cpp
 
 trailblazergui.o: /Users/abdulrahmanhendieh/Kurser/tddd86/projects/labb8/trailblazer/src/trailblazergui.cpp /Users/abdulrahmanhendieh/Kurser/tddd86/projects/labb8/trailblazer/lib/StanfordCPPLib/error.h \

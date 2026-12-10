@@ -5,6 +5,8 @@
 #include "costs.h"
 #include "trailblazer.h"
 #include <algorithm>
+#include<pqueue.h>
+#include<queue>
 // TODO: include any other headers you need; remove this comment
 using namespace std;
 
@@ -68,20 +70,128 @@ vector<Node *> breadthFirstSearch(BasicGraph& graph, Vertex* start, Vertex* end)
 }
 
 vector<Node *> dijkstrasAlgorithm(BasicGraph& graph, Vertex* start, Vertex* end) {
-    // TODO: implement this function; remove these comments
-    //       (The function body code provided below is just a stub that returns
-    //        an empty vector so that the overall project will compile.
-    //        You should remove that code and replace it with your implementation.)
+    graph.resetData();
     vector<Vertex*> path;
+
+    for (Vertex* node: graph.getNodeSet()){
+        node->cost = POSITIVE_INFINITY;
+    }
+
+    start->cost = 0.0;
+    start->setColor(YELLOW);
+    Vertex* current_node;
+    PriorityQueue<Vertex*> frontier;
+    frontier.enqueue(start, start->cost);
+
+
+    while (!(frontier.isEmpty())){
+        current_node = frontier.dequeue();
+        current_node->visited = true;
+        current_node->setColor(GREEN);
+
+        if (current_node == end){
+            end->setColor(GREEN);
+            end->visited = true;
+
+            buildPath(path, end);
+            return path;
+        }
+
+        for (Edge* edge : graph.getEdgeSet(current_node)){
+            Vertex* neighbor_node = edge->finish;
+
+            if (neighbor_node->visited == true){
+                continue;
+            }
+
+            double new_cost = current_node->cost + edge->cost;
+
+            if (new_cost < neighbor_node->cost){
+
+                if (neighbor_node->cost == POSITIVE_INFINITY){
+
+                    neighbor_node->cost = new_cost;
+                    neighbor_node->previous = current_node;
+                    neighbor_node->setColor(YELLOW);
+                    frontier.enqueue(neighbor_node, new_cost);
+                }
+                else{
+                    neighbor_node->cost = new_cost;
+                    neighbor_node->previous = current_node;
+                    frontier.changePriority(neighbor_node, new_cost);
+
+                }
+
+            }
+
+
+        }
+    }
+
+
     return path;
 }
 
 vector<Node *> aStar(BasicGraph& graph, Vertex* start, Vertex* end) {
-    // TODO: implement this function; remove these comments
-    //       (The function body code provided below is just a stub that returns
-    //        an empty vector so that the overall project will compile.
-    //        You should remove that code and replace it with your implementation.)
+    graph.resetData();
     vector<Vertex*> path;
+
+    for (Vertex* node: graph.getNodeSet()){
+        node->cost = POSITIVE_INFINITY;
+    }
+
+    start->cost = 0.0;
+    start->setColor(YELLOW);
+    Vertex* current_node;
+    PriorityQueue<Vertex*> frontier;
+    frontier.enqueue(start, start->cost + start->heuristic(end));
+
+
+    while (!(frontier.isEmpty())){
+        current_node = frontier.dequeue();
+        current_node->visited = true;
+        current_node->setColor(GREEN);
+
+        if (current_node == end){
+            end->setColor(GREEN);
+            end->visited = true;
+
+            buildPath(path, end);
+            return path;
+        }
+
+        for (Edge* edge : graph.getEdgeSet(current_node)){
+            Vertex* neighbor_node = edge->finish;
+
+            if (neighbor_node->visited == true){
+                continue;
+            }
+
+            double new_cost = current_node->cost + edge->cost;
+
+            if (new_cost < neighbor_node->cost){
+
+                if (neighbor_node->cost == POSITIVE_INFINITY){
+
+                    neighbor_node->cost = new_cost;
+                    neighbor_node->previous = current_node;
+                    neighbor_node->setColor(YELLOW);
+                    frontier.enqueue(neighbor_node, new_cost + neighbor_node->heuristic(end));
+                }
+                else{
+                    neighbor_node->cost = new_cost;
+                    neighbor_node->previous = current_node;
+                    frontier.changePriority(neighbor_node, new_cost + neighbor_node->heuristic(end));
+
+                }
+
+            }
+
+
+        }
+    }
+
+
     return path;
 }
 

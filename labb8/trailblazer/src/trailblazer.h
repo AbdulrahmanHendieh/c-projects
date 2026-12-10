@@ -16,8 +16,11 @@
 #include "BasicGraph.h"
 // Finds a path from start to end using recursive DFS and reconstructs it via previous pointers.
 vector<Node*> depthFirstSearch(BasicGraph& graph, Node* start, Node* end);
+// Finds a shortest-step path from start to end using breadth-first search (BFS) and a FIFO queue.
 vector<Node*> breadthFirstSearch(BasicGraph& graph, Node* start, Node* end);
+// Finds a minimum-cost path from start to end using a priority queue ordered by accumulated cost.
 vector<Node*> dijkstrasAlgorithm(BasicGraph& graph, Node* start, Node* end);
+// Finds a minimum-cost path from start to end using a priority queue ordered by cost plus heuristic to end.;
 vector<Node*> aStar(BasicGraph& graph, Node* start, Node* end);
 
 #endif
