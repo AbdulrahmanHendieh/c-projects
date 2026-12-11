@@ -17,6 +17,7 @@ bool DfsHelper(BasicGraph& graph, Vertex* current_node, Vertex* end);
 void buildPath(vector<Vertex*>& path, Vertex* end);
 
 
+// Finds a path from start to end using recursive DFS and reconstructs it via previous pointers.
 
 vector<Node *> depthFirstSearch(BasicGraph& graph, Vertex* start, Vertex* end) {
     graph.resetData();
@@ -29,6 +30,7 @@ vector<Node *> depthFirstSearch(BasicGraph& graph, Vertex* start, Vertex* end) {
 
     return path;
 }
+// Finds a shortest-step path from start to end using breadth-first search (BFS) and a FIFO queue.
 
 vector<Node *> breadthFirstSearch(BasicGraph& graph, Vertex* start, Vertex* end) {
     graph.resetData();
@@ -68,6 +70,9 @@ vector<Node *> breadthFirstSearch(BasicGraph& graph, Vertex* start, Vertex* end)
     }
     return path;
 }
+
+
+// Finds a minimum-cost path from start to end using a priority queue ordered by accumulated cost.
 
 vector<Node *> dijkstrasAlgorithm(BasicGraph& graph, Vertex* start, Vertex* end) {
     graph.resetData();
@@ -131,6 +136,7 @@ vector<Node *> dijkstrasAlgorithm(BasicGraph& graph, Vertex* start, Vertex* end)
 
     return path;
 }
+// Finds a minimum-cost path from start to end using a priority queue ordered by cost plus heuristic to end.;
 
 vector<Node *> aStar(BasicGraph& graph, Vertex* start, Vertex* end) {
     graph.resetData();
